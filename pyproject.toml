@@ -1,0 +1,48 @@
+[project]
+name = "simple-format"
+version = "0.1.0"
+description = "A dead-simple USB drive and SD card formatter for Linux, modeled on the Windows Format dialog"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Felipe Dutra" }]
+keywords = ["format", "usb", "sd-card", "udisks", "fat32", "exfat", "pyqt6"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Filesystems",
+]
+requires-python = ">=3.12"
+# Fora do Python: o serviço UDisks2 (udisks2) e os mkfs de cada sistema de
+# arquivos (dosfstools, exfatprogs, ntfs-3g, e2fsprogs).
+dependencies = ["PyQt6>=6.5", "jeepney>=0.8"]
+
+[project.urls]
+Homepage = "https://github.com/FRubik/simple-format"
+Issues = "https://github.com/FRubik/simple-format/issues"
+
+[project.gui-scripts]
+simple-format = "simple_format.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["simple_format"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/simple_format/", "/tests/", "/scripts/", "/assets/", "/packaging/",
+           "/README.md", "/README.pt-BR.md", "/LICENSE", "/pyproject.toml"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+unfixable = ["F401"]

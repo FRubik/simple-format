@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Simple Format
+Name[pt_BR]=Formatar
+GenericName=USB drive formatter
+GenericName[pt_BR]=Formatar pendrive ou cartão
+Comment=Format USB drives and memory cards as FAT32, exFAT, NTFS or ext4
+Comment[pt_BR]=Formata pendrives e cartões de memória em FAT32, exFAT, NTFS ou ext4
+Exec=simple-format
+Icon=drive-removable-media
+Terminal=false
+Categories=Utility;
+Keywords=format;formatar;pendrive;usb;sd;fat32;exfat;

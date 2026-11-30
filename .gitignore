@@ -1,0 +1,15 @@
+# ambiente
+.venv/
+.python-version
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# editores e ferramentas
+.vscode/
+.idea/
+.ruff_cache/
